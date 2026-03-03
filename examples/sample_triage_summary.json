@@ -1,0 +1,92 @@
+{
+    "source_file": "sample_sysmon.json",
+    "total_events": 6,
+    "suspicious_findings": 5,
+    "findings": [
+        {
+            "timestamp": "2026-03-02 14:10:10",
+            "type": "Encoded PowerShell",
+            "severity": "High",
+            "details": {
+                "UtcTime": "2026-03-02 14:10:10",
+                "EventID": 1,
+                "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+                "CommandLine": "powershell.exe -enc SQBmACgAQQAtAG8AYgBqAGUAYwB0ACAA",
+                "User": "CORP\\aravind"
+            },
+            "attack_mapping": {
+                "technique": "Command and Scripting Interpreter: PowerShell",
+                "technique_id": "T1059.001"
+            }
+        },
+        {
+            "timestamp": "2026-03-02 14:10:10",
+            "type": "Suspicious Parent-Child Process",
+            "severity": "High",
+            "details": {
+                "UtcTime": "2026-03-02 14:10:10",
+                "EventID": 1,
+                "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+                "CommandLine": "powershell.exe -enc SQBmACgAQQAtAG8AYgBqAGUAYwB0ACAA",
+                "User": "CORP\\aravind"
+            },
+            "attack_mapping": {
+                "technique": "User Execution",
+                "technique_id": "T1204"
+            }
+        },
+        {
+            "timestamp": "2026-03-02 14:11:00",
+            "type": "Outbound Network Connection",
+            "severity": "Medium",
+            "details": {
+                "UtcTime": "2026-03-02 14:11:00",
+                "EventID": 3,
+                "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "DestinationIp": "185.199.110.153",
+                "DestinationPort": 443,
+                "User": "CORP\\aravind"
+            },
+            "attack_mapping": {
+                "technique": "Application Layer Protocol",
+                "technique_id": "T1071"
+            }
+        },
+        {
+            "timestamp": "2026-03-02 14:12:30",
+            "type": "Scheduled Task Creation",
+            "severity": "Medium",
+            "details": {
+                "UtcTime": "2026-03-02 14:12:30",
+                "EventID": 1,
+                "Image": "C:\\Windows\\System32\\cmd.exe",
+                "ParentImage": "C:\\Windows\\explorer.exe",
+                "CommandLine": "cmd.exe /c schtasks /create /tn UpdateCheck /tr malware.exe /sc onlogon",
+                "User": "CORP\\aravind"
+            },
+            "attack_mapping": {
+                "technique": "Scheduled Task/Job",
+                "technique_id": "T1053"
+            }
+        },
+        {
+            "timestamp": "2026-03-02 14:13:15",
+            "type": "Service Creation",
+            "severity": "Medium",
+            "details": {
+                "UtcTime": "2026-03-02 14:13:15",
+                "EventID": 1,
+                "Image": "C:\\Windows\\System32\\sc.exe",
+                "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+                "CommandLine": "sc.exe create UpdaterService binPath= C:\\Temp\\updater.exe",
+                "User": "CORP\\aravind"
+            },
+            "attack_mapping": {
+                "technique": "Create or Modify System Process",
+                "technique_id": "T1543"
+            }
+        }
+    ]
+}
